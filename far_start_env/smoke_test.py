@@ -1,7 +1,7 @@
 """Sanity checks + a first look at the alpha trade_off (not the final experiment)"""
 
 import numpy as np
-from envs import FarStartEnv
+from far_start_port import FarStartEnv
 from learner import FilterLearner
 
 env = FarStartEnv(T=50, k=4, n_actions=3, u=3, p_tremble=0.05)

@@ -13,7 +13,7 @@ import os
 import time
 import numpy as np
 from multiprocessing import Pool
-from envs import FarStartEnv
+from far_start_port import FarStartEnv
 from learner import FilterLearner
 
 ENV = dict(T=50, k=4, n_actions=3, u=3, p_tremble=0.05)

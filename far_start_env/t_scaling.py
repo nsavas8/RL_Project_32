@@ -25,7 +25,7 @@ import os
 import time
 import numpy as np
 from multiprocessing import Pool
-from envs import FarStartEnv
+from far_start_port import FarStartEnv
 from learner import FilterLearner
 import matplotlib
 import matplotlib.pyplot as plt
