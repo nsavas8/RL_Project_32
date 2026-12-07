@@ -1,0 +1,11 @@
+Cliff: T = 50, p = 0.05, 20 seeds, budget 400,000, Absolute gap J(pi_E) - J(pi) (Vmax = 0), target gap <= 1.0, tie = 0.5
+
+alpha      gap@20k  gap@100k  gap@400k    cost to target
+0            29.24     17.62      3.09     357,493 (60%)
+0.5          23.15      5.34      0.00            35,730
+1            13.58     10.11     10.11             never
+1→0          30.09      1.28      0.00            37,795
+
+floor of alpha = 1: 10.11
+switch budget: 50,051
+best alpha at 20k: 1, 100k: 0.5, 400k: 0.5
