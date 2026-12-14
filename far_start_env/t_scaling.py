@@ -35,6 +35,12 @@ T_LIST = [10, 20, 30, 50, 70]
 ALPHAS = [1.0, 0.5]
 SEEDS = 20
 
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument("--quick", action="store_true", help="2 seeds, to test the setup")
+if ap.parse_args().quick:
+    SEEDS = 2
+
 def budget(T):
     return 15_000 * T
 

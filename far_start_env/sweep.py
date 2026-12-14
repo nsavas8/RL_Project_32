@@ -21,6 +21,12 @@ BUDGET = 400_000
 SEEDS = 20
 GRID = np.unique(np.geomspace(500, BUDGET, 120).astype(int))   # budgets at which we read off the gap
 
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument("--quick", action="store_true", help="2 seeds, to test the setup")
+if ap.parse_args().quick:
+    SEEDS = 2
+
 
 def anneal(frac):
     """alpha from 1 down to 0 over the budget. A named function (not a lambda) so worker processes can use it."""
