@@ -35,6 +35,13 @@ TIE = 0.02            # "clearly better" = mean gap lower by more than this
 CHECK_BUDGETS = [20_000, 100_000, 400_000]   # budgets at which the best alpha is reported
 
 
+import argparse
+ap = argparse.ArgumentParser()
+ap.add_argument("--quick", action="store_true", help="2 seeds, to test the setup")
+if ap.parse_args().quick:
+    SEEDS = 2
+
+
 def anneal(frac):
     return max(0.0, 1.0 - frac)
 
