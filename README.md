@@ -83,4 +83,4 @@ Swamy, G., Wu, D., Choudhury, S., Bagnell, J. A., Wu, Z. S. (2023).
 
 ## AI use
 
-Parts of the code and of the report text were written or reformulated with Claude (Anthropic). All results and figures come from running the code in this repository.
+Parts of the code were written or reformulated with Claude (Anthropic). All results and figures come from running the code in this repository.
