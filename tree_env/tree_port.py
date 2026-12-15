@@ -52,8 +52,8 @@ class TreeEnv:
     """Complete A-ary tree of depth T. State = node id (root 0, children of h are A*h+1+a). Time t = depth (0..T).
     Episode = T steps from the root to a leaf. Reward 1 at the expert's leaf, 0 elsewhere. Expert: always action 0."""
 
-    def __init__(self, T, n_actions=2):
-        self.T, self.nA = T, n_actions
+    def __init__(self, T, n_actions=2, seed=0):          # seed unused (deterministic), kept for FarStartEnv parity
+        self.T, self.nA, self.s0 = T, n_actions, 0
         self.nS = (n_actions ** (T + 1) - 1) // (n_actions - 1)
         self.expert = [0]
         for _ in range(T):
@@ -91,7 +91,7 @@ class TreeEnv:
             pi[self.expert[d], 0] = 1.0
         return pi
 
-    def evaluate(self, pi):
+    def evaluate(self, pi, p_tremble=None):             # no tremble on the tree; argument kept for FarStartEnv parity
         """Exact J(pi) = P(policy reaches the expert's leaf). pi[s] must return a probability vector. Free."""
         p = 1.0
         for d in range(self.T):
@@ -182,13 +182,21 @@ def bound_M(T, delta=DELTA):
 
 
 def bound_total(T, delta=DELTA):
+    """MMDP upper bound U(T) = 4 T^6 |A|^2 (2T log|A| + log(T/delta)), Proposition 6 / Sec. 4.7 of the report."""
     return T * T * bound_M(T, delta)
 
 
-def bound_crossover(Tmax=300):
+def bound_lower(T, delta=DELTA):
+    """Standard-IRL lower bound L(T) = (1 - delta) * T * |A|^T interactions (Sec. 4.4 of the report):
+    n >= (1 - delta)|A|^T runs are needed and every run is a root-to-leaf walk of T interactions."""
+    return (1.0 - delta) * T * A ** T
+
+
+def bound_crossover(Tmax=300, delta=DELTA):
+    """First T from which L(T) > U(T) for all larger T (log space, so that A**T cannot overflow). Gives 36 for |A|=2, delta=0.1."""
     ok = None
     for T in range(2, Tmax + 1):
-        ok = (ok or T) if bound_total(T) < A ** T else None
+        ok = (ok or T) if math.log(bound_lower(T, delta)) > math.log(bound_total(T, delta)) else None
     return ok
 
 
@@ -316,7 +324,7 @@ def main():
     Tm = [T for T in all_T if mstar[T]]
     ax[0].plot(Tm, [math.log10(mstar[T] * T * (T + 1) / 2) for T in Tm], "s-", color="#2e8b57", label="MMDP (sampled, $M^*$)")
     Tr = np.arange(2, max(all_T) + 1)
-    ax[0].plot(Tr, Tr * math.log10(A), "k:", label=r"lower bound $|A|^T$ (standard IRL only)")
+    ax[0].plot(Tr, [math.log10(bound_lower(int(T))) for T in Tr], "k:", label=r"lower bound $(1-\delta)\,T|A|^T$ (standard IRL only)")
     ax[0].plot(Tr, [math.log10(bound_total(int(T))) for T in Tr], "r--", label="MMDP upper bound (const.=1)")
     if max(all_T) >= bound_crossover():
         ax[0].axvline(bound_crossover(), color="gray", ls="--", lw=0.8)
